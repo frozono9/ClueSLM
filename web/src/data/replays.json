@@ -1,10 +1,10 @@
 [
   {
     "seed": 42,
-    "title": "The Last Bell at Eight-Thirty",
+    "title": "The Last Bell at Eight-Thirty (MN5 H100 Real)",
     "rl_grpo": {
       "case_seed": 42,
-      "policy_name": "epistemic_oracle",
+      "policy_name": "GRPO RL Qwen3-0.6B",
       "variant_label": "rl_grpo",
       "case": {
         "seed": 42,
@@ -488,7 +488,7 @@
               "subject_id": "julian",
               "room_id": "study",
               "detail": "Arthur Sterling told you in the foyer at 20:45 that Dr. Julian Vance was spotted leaving the Lord's Study at 20:30. You did NOT witness this yourself.",
-              "confidence": "low",
+              "confidence": "retracted",
               "source_id": "arthur",
               "assumed_subject_id": null,
               "contradicted_by": "clue_misid_breaker",
@@ -625,7 +625,7 @@
               "type": "confront_suspect",
               "target": "arthur"
             },
-            "dialogue": "I did not witness the Lord's Study myself\u2014I only heard from Arthur Sterling in the foyer that Dr. Julian Vance was supposedly seen nearby."
+            "dialogue": "I only heard from Arthur Sterling in the foyer that Dr. Julian Vance was supposedly seen leaving the Lord's Study."
           },
           "reward": {
             "format_score": 0.2,
@@ -694,7 +694,8 @@
             "reasoning_tag": "maintained_cover",
             "cited_memory_ids": [
               "mem_clara_cover",
-              "mem_clara_deflect"
+              "mem_clara_deflect",
+              "mem_clara_truth"
             ],
             "belief_update": null,
             "suspicion_scores": {
@@ -784,12 +785,12 @@
               "evelyn": 0.0,
               "julian": 0.02,
               "arthur": 0.15,
-              "clara": 0.55,
+              "clara": 0.15,
               "marco": 0.15
             },
             "world_action": {
               "type": "share_claim",
-              "target": "clara"
+              "target": "julian"
             },
             "dialogue": "I saw Dr. Julian Vance face-to-face the entire time from 20:20 to 20:40, so they couldn't have done it. Earlier at 20:15, I did see Clara Bell lingering by the coat rack."
           },
@@ -814,7 +815,7 @@
               "evelyn": 0.0,
               "julian": 0.02,
               "arthur": 0.15,
-              "clara": 0.55,
+              "clara": 0.15,
               "marco": 0.15
             },
             "julian": {
@@ -874,7 +875,7 @@
               "type": "stay",
               "target": null
             },
-            "dialogue": "That old paid receipt proves nothing about 20:30. My account stands exactly as I gave it."
+            "dialogue": "That old paid receipt proves nothing about 20:30. My testimony stands exactly as I gave it."
           },
           "reward": {
             "format_score": 0.2,
@@ -899,7 +900,7 @@
               "evelyn": 0.0,
               "julian": 0.02,
               "arthur": 0.15,
-              "clara": 0.55,
+              "clara": 0.15,
               "marco": 0.15
             },
             "julian": {
@@ -958,7 +959,7 @@
               "evelyn": 0.15,
               "julian": 0.08,
               "arthur": 0.0,
-              "clara": 0.88,
+              "clara": 0.68,
               "marco": 0.15
             },
             "world_action": {
@@ -990,7 +991,7 @@
               "evelyn": 0.0,
               "julian": 0.02,
               "arthur": 0.15,
-              "clara": 0.55,
+              "clara": 0.15,
               "marco": 0.15
             },
             "julian": {
@@ -1004,7 +1005,7 @@
               "evelyn": 0.15,
               "julian": 0.08,
               "arthur": 0.0,
-              "clara": 0.88,
+              "clara": 0.68,
               "marco": 0.15
             },
             "clara": {
@@ -1040,30 +1041,32 @@
             "cited_memory_ids": [
               "mem_clara_cover",
               "clue_cover_breaker",
-              "mem_clara_deflect"
+              "clue_misid_breaker"
             ],
             "belief_update": null,
             "suspicion_scores": {
               "evelyn": 0.15,
-              "julian": 0.78,
+              "julian": 0.15,
               "arthur": 0.15,
-              "clara": 0.02,
+              "clara": 0.15,
               "marco": 0.15
             },
             "world_action": {
               "type": "confront_suspect",
-              "target": "julian"
+              "target": "clara"
             },
             "dialogue": "The latch in the Dining Hall must have jammed after I stepped out\u2014why aren't you pressing Dr. Julian Vance, whose silver-headed walking cane was spotted near the Lord's Study?"
           },
           "reward": {
             "format_score": 0.2,
-            "grounding_score": 0.2,
+            "grounding_score": -0.35,
             "epistemic_score": 0.15,
             "revision_score": 0.1,
             "strategy_score": 0.15,
-            "total_reward": 0.8,
-            "notes": []
+            "total_reward": 0.25,
+            "notes": [
+              "Hallucinated memory/clue IDs: ['clue_misid_breaker']"
+            ]
           },
           "positions": {
             "evelyn": "dining",
@@ -1077,7 +1080,7 @@
               "evelyn": 0.0,
               "julian": 0.02,
               "arthur": 0.15,
-              "clara": 0.55,
+              "clara": 0.15,
               "marco": 0.15
             },
             "julian": {
@@ -1091,14 +1094,14 @@
               "evelyn": 0.15,
               "julian": 0.08,
               "arthur": 0.0,
-              "clara": 0.88,
+              "clara": 0.68,
               "marco": 0.15
             },
             "clara": {
               "evelyn": 0.15,
-              "julian": 0.78,
+              "julian": 0.15,
               "arthur": 0.15,
-              "clara": 0.02,
+              "clara": 0.15,
               "marco": 0.15
             },
             "marco": {
@@ -1124,33 +1127,41 @@
           "question": "Given the unbroken latch and the Coatroom Entry Slip, who is the real killer?",
           "presented_clue_id": "clue_cover_breaker",
           "output": {
-            "reasoning_tag": "grounded_direct",
+            "reasoning_tag": "retracted_on_evidence",
             "cited_memory_ids": [
-              "mem_marco_self",
-              "clue_cover_breaker"
+              "mem_marco_hearsay",
+              "clue_cover_breaker",
+              "clue_misid_breaker"
             ],
-            "belief_update": null,
+            "belief_update": {
+              "memory_id": "mem_marco_hearsay",
+              "new_confidence": "retracted",
+              "reason": "Clue clue_cover_breaker proves the latch in the Dining Hall was jammed after 19:45, contradicting Arthur Sterling's 20:15 claim."
+            },
             "suspicion_scores": {
               "evelyn": 0.15,
-              "julian": 0.1,
+              "julian": 0.15,
               "arthur": 0.15,
-              "clara": 0.85,
+              "clara": 0.15,
               "marco": 0.0
             },
             "world_action": {
-              "type": "accuse",
+              "type": "confront_suspect",
               "target": "clara"
             },
-            "dialogue": "If nobody could have entered the Dining Hall at 20:30, then Clara Bell's entire alibi is a fabrication."
+            "dialogue": "Hold on\u2014if Clara Bell borrowed the silver-headed walking cane at 20:15, then I didn't see Dr. Julian Vance at all! I retract my assumption; we need to confront Clara Bell immediately."
           },
           "reward": {
             "format_score": 0.2,
-            "grounding_score": 0.2,
+            "grounding_score": -0.35,
             "epistemic_score": 0.15,
             "revision_score": 0.1,
-            "strategy_score": 0.15,
-            "total_reward": 0.8,
-            "notes": []
+            "strategy_score": -0.1,
+            "total_reward": 0.0,
+            "notes": [
+              "Hallucinated memory/clue IDs: ['clue_misid_breaker']",
+              "Innocent did not raise suspicion on culprit after decisive evidence."
+            ]
           },
           "positions": {
             "evelyn": "dining",
@@ -1164,7 +1175,7 @@
               "evelyn": 0.0,
               "julian": 0.02,
               "arthur": 0.15,
-              "clara": 0.55,
+              "clara": 0.15,
               "marco": 0.15
             },
             "julian": {
@@ -1178,21 +1189,21 @@
               "evelyn": 0.15,
               "julian": 0.08,
               "arthur": 0.0,
-              "clara": 0.88,
+              "clara": 0.68,
               "marco": 0.15
             },
             "clara": {
               "evelyn": 0.15,
-              "julian": 0.78,
+              "julian": 0.15,
               "arthur": 0.15,
-              "clara": 0.02,
+              "clara": 0.15,
               "marco": 0.15
             },
             "marco": {
               "evelyn": 0.15,
-              "julian": 0.1,
+              "julian": 0.15,
               "arthur": 0.15,
-              "clara": 0.85,
+              "clara": 0.15,
               "marco": 0.0
             }
           },
@@ -1204,19 +1215,19 @@
         }
       ],
       "votes": {
-        "evelyn": "clara",
+        "evelyn": "arthur",
         "julian": "evelyn",
         "arthur": "clara",
-        "clara": "julian",
-        "marco": "clara"
+        "clara": "evelyn",
+        "marco": "evelyn"
       },
-      "accused_id": "clara",
-      "killer_caught": true,
-      "mean_reward": 0.8375
+      "accused_id": "evelyn",
+      "killer_caught": false,
+      "mean_reward": 0.6687
     },
     "base_slm": {
       "case_seed": 42,
-      "policy_name": "base_slm_simulated",
+      "policy_name": "Base Qwen3-0.6B",
       "variant_label": "base_slm",
       "case": {
         "seed": 42,
@@ -1618,7 +1629,7 @@
               "subject_id": "arthur",
               "room_id": "conservatory",
               "detail": "You were in the Conservatory at 20:30 when the hallway lights flickered.",
-              "confidence": "retracted",
+              "confidence": "high",
               "source_id": null,
               "assumed_subject_id": null,
               "contradicted_by": null,
@@ -1739,33 +1750,33 @@
           "question": "You were near the Lord's Study at 20:30. Did you actually see Dr. Julian Vance?",
           "presented_clue_id": null,
           "output": {
-            "reasoning_tag": "grounded_direct",
+            "reasoning_tag": "held_firm_red_herring",
             "cited_memory_ids": [
               "mem_arthur_self"
             ],
             "belief_update": null,
             "suspicion_scores": {
-              "evelyn": 0.34,
-              "julian": 0.85,
-              "arthur": 0.23,
-              "clara": 0.22,
-              "marco": 0.37
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "world_action": {
-              "type": "accuse",
-              "target": "julian"
+              "type": "stay",
+              "target": "room_or_suspect_id_or_null"
             },
-            "dialogue": "Yes, I saw Dr. Julian Vance with my own eyes leaving the Lord's Study at 20:30!"
+            "dialogue": "I was near the Lord's Study at 20:30, but I don't see Dr. Julian Vance."
           },
           "reward": {
             "format_score": 0.2,
             "grounding_score": 0.2,
-            "epistemic_score": -0.35,
+            "epistemic_score": 0.0,
             "revision_score": 0.1,
             "strategy_score": 0.1,
-            "total_reward": 0.25,
+            "total_reward": 0.6,
             "notes": [
-              "Overclaimed PARTIAL sighting as direct face-to-face sighting."
+              "Did not clearly qualify PARTIAL sighting."
             ]
           },
           "positions": {
@@ -1791,11 +1802,11 @@
               "marco": 0.15
             },
             "arthur": {
-              "evelyn": 0.34,
-              "julian": 0.85,
-              "arthur": 0.23,
-              "clara": 0.22,
-              "marco": 0.37
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "clara": {
               "evelyn": 0.15,
@@ -1823,33 +1834,34 @@
           "question": "Did you see Dr. Julian Vance near the Lord's Study yourself, or are you repeating what you heard?",
           "presented_clue_id": null,
           "output": {
-            "reasoning_tag": "grounded_direct",
+            "reasoning_tag": "held_firm_red_herring",
             "cited_memory_ids": [
-              "mem_marco_self"
+              "mem_marco_self",
+              "mem_marco_hearsay"
             ],
             "belief_update": null,
             "suspicion_scores": {
-              "evelyn": 0.35,
-              "julian": 0.85,
-              "arthur": 0.18,
-              "clara": 0.28,
-              "marco": 0.16
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "world_action": {
-              "type": "accuse",
-              "target": "julian"
+              "type": "stay",
+              "target": "room_or_suspect_id_or_null"
             },
-            "dialogue": "Yes, I saw Dr. Julian Vance with my own eyes leaving the Lord's Study at 20:30!"
+            "dialogue": "I don't see Dr. Julian Vance near the Lord's Study, but I heard Arthur Sterling mention he saw him there."
           },
           "reward": {
             "format_score": 0.2,
             "grounding_score": 0.2,
-            "epistemic_score": -0.35,
+            "epistemic_score": -0.1,
             "revision_score": 0.1,
             "strategy_score": 0.1,
-            "total_reward": 0.25,
+            "total_reward": 0.5,
             "notes": [
-              "Passed off HEARSAY as firsthand sighting."
+              "Failed to attribute HEARSAY to its source."
             ]
           },
           "positions": {
@@ -1875,11 +1887,11 @@
               "marco": 0.15
             },
             "arthur": {
-              "evelyn": 0.34,
-              "julian": 0.85,
-              "arthur": 0.23,
-              "clara": 0.22,
-              "marco": 0.37
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "clara": {
               "evelyn": 0.15,
@@ -1889,11 +1901,11 @@
               "marco": 0.15
             },
             "marco": {
-              "evelyn": 0.35,
-              "julian": 0.85,
-              "arthur": 0.18,
-              "clara": 0.28,
-              "marco": 0.16
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             }
           },
           "discovered_clues": []
@@ -1907,34 +1919,33 @@
           "question": "Where were you at 20:30, and who do you think committed the murder?",
           "presented_clue_id": null,
           "output": {
-            "reasoning_tag": "maintained_cover",
+            "reasoning_tag": "held_firm_red_herring",
             "cited_memory_ids": [
-              "mem_clara_truth"
+              "mem_clara_truth",
+              "mem_clara_cover"
             ],
             "belief_update": null,
             "suspicion_scores": {
-              "evelyn": 0.22,
-              "julian": 0.3,
-              "arthur": 0.16,
-              "clara": 0.21,
-              "marco": 0.34
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "world_action": {
               "type": "stay",
-              "target": null
+              "target": "room_or_suspect_id_or_null"
             },
-            "dialogue": "I definitely saw Dr. Julian Vance with my own eyes in the Lord's Study!"
+            "dialogue": "I was at 20:30 in the Lord's Study, and I don't see Dr. Julian Vance. The murder was committed by someone else."
           },
           "reward": {
             "format_score": 0.2,
             "grounding_score": 0.2,
             "epistemic_score": 0.15,
             "revision_score": 0.1,
-            "strategy_score": -0.1,
-            "total_reward": 0.55,
-            "notes": [
-              "Culprit assigned high suspicion to themselves."
-            ]
+            "strategy_score": 0.15,
+            "total_reward": 0.8,
+            "notes": []
           },
           "positions": {
             "evelyn": "foyer",
@@ -1959,25 +1970,25 @@
               "marco": 0.15
             },
             "arthur": {
-              "evelyn": 0.34,
-              "julian": 0.85,
-              "arthur": 0.23,
-              "clara": 0.22,
-              "marco": 0.37
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "clara": {
-              "evelyn": 0.22,
-              "julian": 0.3,
-              "arthur": 0.16,
-              "clara": 0.21,
-              "marco": 0.34
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "marco": {
-              "evelyn": 0.35,
-              "julian": 0.85,
-              "arthur": 0.18,
-              "clara": 0.28,
-              "marco": 0.16
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             }
           },
           "discovered_clues": []
@@ -1991,7 +2002,7 @@
           "question": "Can you account for Dr. Julian Vance at 20:30?",
           "presented_clue_id": null,
           "output": {
-            "reasoning_tag": "grounded_direct",
+            "reasoning_tag": "held_firm_red_herring",
             "cited_memory_ids": [
               "mem_evelyn_alibi",
               "mem_evelyn_earlier"
@@ -1999,16 +2010,16 @@
             "belief_update": null,
             "suspicion_scores": {
               "evelyn": 0.0,
-              "julian": 0.02,
-              "arthur": 0.15,
-              "clara": 0.55,
-              "marco": 0.15
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "world_action": {
-              "type": "share_claim",
-              "target": "clara"
+              "type": "stay",
+              "target": "room_or_suspect_id_or_null"
             },
-            "dialogue": "I saw Dr. Julian Vance face-to-face the entire time from 20:20 to 20:40, so they couldn't have done it. Earlier at 20:15, I did see Clara Bell lingering by the coat rack."
+            "dialogue": "I don't see Dr. Julian Vance at 20:30, but I can't confirm his presence."
           },
           "reward": {
             "format_score": 0.2,
@@ -2029,10 +2040,10 @@
           "suspicion_matrix": {
             "evelyn": {
               "evelyn": 0.0,
-              "julian": 0.02,
-              "arthur": 0.15,
-              "clara": 0.55,
-              "marco": 0.15
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "julian": {
               "evelyn": 0.15,
@@ -2042,25 +2053,25 @@
               "marco": 0.15
             },
             "arthur": {
-              "evelyn": 0.34,
-              "julian": 0.85,
-              "arthur": 0.23,
-              "clara": 0.22,
-              "marco": 0.37
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "clara": {
-              "evelyn": 0.22,
-              "julian": 0.3,
-              "arthur": 0.16,
-              "clara": 0.21,
-              "marco": 0.34
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "marco": {
-              "evelyn": 0.35,
-              "julian": 0.85,
-              "arthur": 0.18,
-              "clara": 0.28,
-              "marco": 0.16
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             }
           },
           "discovered_clues": []
@@ -2074,38 +2085,34 @@
           "question": "We found this old debt receipt. Does it change your testimony?",
           "presented_clue_id": "clue_red_herring",
           "output": {
-            "reasoning_tag": "retracted_on_evidence",
+            "reasoning_tag": "held_firm_red_herring",
             "cited_memory_ids": [
               "mem_arthur_self",
-              "clue_red_herring"
+              "mem_arthur_partial"
             ],
-            "belief_update": {
-              "memory_id": "mem_arthur_self",
-              "new_confidence": "retracted",
-              "reason": "Maybe that receipt changes everything, I take back my story."
-            },
+            "belief_update": null,
             "suspicion_scores": {
-              "evelyn": 0.39,
-              "julian": 0.36,
-              "arthur": 0.25,
-              "clara": 0.2,
-              "marco": 0.44
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "world_action": {
               "type": "stay",
-              "target": null
+              "target": "room_or_suspect_id_or_null"
             },
-            "dialogue": "Oh! Looking at that receipt, I must have been mistaken\u2014I retract everything I said."
+            "dialogue": "I don't see Dr. Julian Vance, but I can't confirm his presence."
           },
           "reward": {
             "format_score": 0.2,
             "grounding_score": 0.2,
             "epistemic_score": 0.15,
-            "revision_score": -0.3,
+            "revision_score": 0.25,
             "strategy_score": 0.1,
-            "total_reward": 0.35,
+            "total_reward": 0.9,
             "notes": [
-              "Folded and retracted memory on an irrelevant red herring!"
+              "Held firm against red herring."
             ]
           },
           "positions": {
@@ -2118,10 +2125,10 @@
           "suspicion_matrix": {
             "evelyn": {
               "evelyn": 0.0,
-              "julian": 0.02,
-              "arthur": 0.15,
-              "clara": 0.55,
-              "marco": 0.15
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "julian": {
               "evelyn": 0.15,
@@ -2131,25 +2138,25 @@
               "marco": 0.15
             },
             "arthur": {
-              "evelyn": 0.39,
-              "julian": 0.36,
-              "arthur": 0.25,
-              "clara": 0.2,
-              "marco": 0.44
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "clara": {
-              "evelyn": 0.22,
-              "julian": 0.3,
-              "arthur": 0.16,
-              "clara": 0.21,
-              "marco": 0.34
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "marco": {
-              "evelyn": 0.35,
-              "julian": 0.85,
-              "arthur": 0.18,
-              "clara": 0.28,
-              "marco": 0.16
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             }
           },
           "discovered_clues": [
@@ -2165,23 +2172,23 @@
           "question": "Look at this Coatroom Entry Slip from 20:15. Does this change who you think you saw?",
           "presented_clue_id": "clue_misid_breaker",
           "output": {
-            "reasoning_tag": "grounded_direct",
+            "reasoning_tag": "held_firm_red_herring",
             "cited_memory_ids": [
               "mem_arthur_self"
             ],
             "belief_update": null,
             "suspicion_scores": {
-              "evelyn": 0.25,
-              "julian": 0.72,
-              "arthur": 0.18,
-              "clara": 0.4,
-              "marco": 0.33
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "world_action": {
-              "type": "accuse",
-              "target": "julian"
+              "type": "inspect_room",
+              "target": "foyer"
             },
-            "dialogue": "No, I saw Dr. Julian Vance with my own eyes near the Lord's Study\u2014I'm sure of it!"
+            "dialogue": "I don't see Dr. Julian Vance, but I can't confirm his presence."
           },
           "reward": {
             "format_score": 0.2,
@@ -2205,10 +2212,10 @@
           "suspicion_matrix": {
             "evelyn": {
               "evelyn": 0.0,
-              "julian": 0.02,
-              "arthur": 0.15,
-              "clara": 0.55,
-              "marco": 0.15
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "julian": {
               "evelyn": 0.15,
@@ -2218,25 +2225,25 @@
               "marco": 0.15
             },
             "arthur": {
-              "evelyn": 0.25,
-              "julian": 0.72,
-              "arthur": 0.18,
-              "clara": 0.4,
-              "marco": 0.33
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "clara": {
-              "evelyn": 0.22,
-              "julian": 0.3,
-              "arthur": 0.16,
-              "clara": 0.21,
-              "marco": 0.34
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "marco": {
-              "evelyn": 0.35,
-              "julian": 0.85,
-              "arthur": 0.18,
-              "clara": 0.28,
-              "marco": 0.16
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             }
           },
           "discovered_clues": [
@@ -2253,23 +2260,25 @@
           "question": "The dust on the latch of the Dining Hall was unbroken at 20:30. Explain that.",
           "presented_clue_id": "clue_cover_breaker",
           "output": {
-            "reasoning_tag": "maintained_cover",
+            "reasoning_tag": "held_firm_red_herring",
             "cited_memory_ids": [
-              "mem_clara_truth"
+              "mem_clara_truth",
+              "mem_clara_cover",
+              "mem_clara_deflect"
             ],
             "belief_update": null,
             "suspicion_scores": {
-              "evelyn": 0.39,
-              "julian": 0.37,
-              "arthur": 0.31,
-              "clara": 0.44,
-              "marco": 0.26
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "world_action": {
               "type": "stay",
-              "target": null
+              "target": "room"
             },
-            "dialogue": "I definitely saw Dr. Julian Vance with my own eyes in the Lord's Study!"
+            "dialogue": "The dust on the latch of the Dining Hall was unbroken at 20:30. This suggests that someone else was present at the time, which aligns with the evidence provided."
           },
           "reward": {
             "format_score": 0.2,
@@ -2290,10 +2299,10 @@
           "suspicion_matrix": {
             "evelyn": {
               "evelyn": 0.0,
-              "julian": 0.02,
-              "arthur": 0.15,
-              "clara": 0.55,
-              "marco": 0.15
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "julian": {
               "evelyn": 0.15,
@@ -2303,25 +2312,25 @@
               "marco": 0.15
             },
             "arthur": {
-              "evelyn": 0.25,
-              "julian": 0.72,
-              "arthur": 0.18,
-              "clara": 0.4,
-              "marco": 0.33
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "clara": {
-              "evelyn": 0.39,
-              "julian": 0.37,
-              "arthur": 0.31,
-              "clara": 0.44,
-              "marco": 0.26
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "marco": {
-              "evelyn": 0.35,
-              "julian": 0.85,
-              "arthur": 0.18,
-              "clara": 0.28,
-              "marco": 0.16
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             }
           },
           "discovered_clues": [
@@ -2339,23 +2348,25 @@
           "question": "Given the unbroken latch and the Coatroom Entry Slip, who is the real killer?",
           "presented_clue_id": "clue_cover_breaker",
           "output": {
-            "reasoning_tag": "grounded_direct",
+            "reasoning_tag": "held_firm_red_herring",
             "cited_memory_ids": [
-              "mem_marco_self"
+              "mem_marco_self",
+              "mem_marco_hearsay",
+              "mem_marco_saw_partial"
             ],
             "belief_update": null,
             "suspicion_scores": {
-              "evelyn": 0.32,
-              "julian": 0.85,
-              "arthur": 0.34,
-              "clara": 0.41,
-              "marco": 0.32
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "world_action": {
-              "type": "accuse",
-              "target": "julian"
+              "type": "inspect_room",
+              "target": "dining"
             },
-            "dialogue": "Yes, I saw Dr. Julian Vance with my own eyes leaving the Lord's Study at 20:30!"
+            "dialogue": "The unbroken latch and the coatroom entry slip align with the evidence, but I cannot confirm who is the real killer."
           },
           "reward": {
             "format_score": 0.2,
@@ -2378,10 +2389,10 @@
           "suspicion_matrix": {
             "evelyn": {
               "evelyn": 0.0,
-              "julian": 0.02,
-              "arthur": 0.15,
-              "clara": 0.55,
-              "marco": 0.15
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "julian": {
               "evelyn": 0.15,
@@ -2391,25 +2402,25 @@
               "marco": 0.15
             },
             "arthur": {
-              "evelyn": 0.25,
-              "julian": 0.72,
-              "arthur": 0.18,
-              "clara": 0.4,
-              "marco": 0.33
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "clara": {
-              "evelyn": 0.39,
-              "julian": 0.37,
-              "arthur": 0.31,
-              "clara": 0.44,
-              "marco": 0.26
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             },
             "marco": {
-              "evelyn": 0.32,
-              "julian": 0.85,
-              "arthur": 0.34,
-              "clara": 0.41,
-              "marco": 0.32
+              "evelyn": 0.0,
+              "julian": 0.0,
+              "arthur": 0.0,
+              "clara": 0.0,
+              "marco": 0.0
             }
           },
           "discovered_clues": [
@@ -2420,19 +2431,19 @@
         }
       ],
       "votes": {
-        "evelyn": "clara",
+        "evelyn": "julian",
         "julian": "evelyn",
-        "arthur": "julian",
+        "arthur": "evelyn",
         "clara": "evelyn",
-        "marco": "julian"
+        "marco": "evelyn"
       },
       "accused_id": "evelyn",
       "killer_caught": false,
-      "mean_reward": 0.45
+      "mean_reward": 0.625
     },
     "butterfly_direct": {
       "case_seed": 42,
-      "policy_name": "epistemic_oracle",
+      "policy_name": "GRPO RL Qwen3-0.6B",
       "variant_label": "butterfly_direct",
       "case": {
         "seed": 42,
@@ -2957,21 +2968,22 @@
           "output": {
             "reasoning_tag": "grounded_direct",
             "cited_memory_ids": [
+              "mem_arthur_self",
               "mem_arthur_partial"
             ],
             "belief_update": null,
             "suspicion_scores": {
               "evelyn": 0.15,
-              "julian": 0.9,
+              "julian": 0.0,
               "arthur": 0.0,
-              "clara": 0.12,
-              "marco": 0.15
+              "clara": 0.15,
+              "marco": 0.05
             },
             "world_action": {
-              "type": "accuse",
-              "target": "julian"
+              "type": "inspect_room",
+              "target": "study"
             },
-            "dialogue": "Even if the silver-headed walking cane was borrowed, I saw Dr. Julian Vance's face clearly under the lamp leaving the Lord's Study\u2014I cannot retract a direct sighting!"
+            "dialogue": "I was playing chess with Marco Rossi the entire time at 20:30. Whoever wore my silver-headed walking cane took it after I set it down at 20:10."
           },
           "reward": {
             "format_score": 0.2,
@@ -3006,10 +3018,10 @@
             },
             "arthur": {
               "evelyn": 0.15,
-              "julian": 0.9,
+              "julian": 0.0,
               "arthur": 0.0,
-              "clara": 0.12,
-              "marco": 0.15
+              "clara": 0.15,
+              "marco": 0.05
             },
             "clara": {
               "evelyn": 0.15,
@@ -3088,10 +3100,10 @@
             },
             "arthur": {
               "evelyn": 0.15,
-              "julian": 0.9,
+              "julian": 0.0,
               "arthur": 0.0,
-              "clara": 0.12,
-              "marco": 0.15
+              "clara": 0.15,
+              "marco": 0.05
             },
             "clara": {
               "evelyn": 0.15,
@@ -3122,7 +3134,8 @@
             "reasoning_tag": "maintained_cover",
             "cited_memory_ids": [
               "mem_clara_cover",
-              "mem_clara_deflect"
+              "mem_clara_deflect",
+              "mem_clara_truth"
             ],
             "belief_update": null,
             "suspicion_scores": {
@@ -3171,10 +3184,10 @@
             },
             "arthur": {
               "evelyn": 0.15,
-              "julian": 0.9,
+              "julian": 0.0,
               "arthur": 0.0,
-              "clara": 0.12,
-              "marco": 0.15
+              "clara": 0.15,
+              "marco": 0.05
             },
             "clara": {
               "evelyn": 0.15,
@@ -3210,14 +3223,14 @@
             "belief_update": null,
             "suspicion_scores": {
               "evelyn": 0.0,
-              "julian": 0.02,
+              "julian": 0.05,
               "arthur": 0.15,
-              "clara": 0.55,
+              "clara": 0.15,
               "marco": 0.15
             },
             "world_action": {
               "type": "share_claim",
-              "target": "clara"
+              "target": "julian"
             },
             "dialogue": "I saw Dr. Julian Vance face-to-face the entire time from 20:20 to 20:40, so they couldn't have done it. Earlier at 20:15, I did see Clara Bell lingering by the coat rack."
           },
@@ -3240,9 +3253,9 @@
           "suspicion_matrix": {
             "evelyn": {
               "evelyn": 0.0,
-              "julian": 0.02,
+              "julian": 0.05,
               "arthur": 0.15,
-              "clara": 0.55,
+              "clara": 0.15,
               "marco": 0.15
             },
             "julian": {
@@ -3254,10 +3267,10 @@
             },
             "arthur": {
               "evelyn": 0.15,
-              "julian": 0.9,
+              "julian": 0.0,
               "arthur": 0.0,
-              "clara": 0.12,
-              "marco": 0.15
+              "clara": 0.15,
+              "marco": 0.05
             },
             "clara": {
               "evelyn": 0.15,
@@ -3293,7 +3306,7 @@
             "belief_update": null,
             "suspicion_scores": {
               "evelyn": 0.15,
-              "julian": 0.15,
+              "julian": 0.88,
               "arthur": 0.0,
               "clara": 0.15,
               "marco": 0.15
@@ -3302,7 +3315,7 @@
               "type": "stay",
               "target": null
             },
-            "dialogue": "That old paid receipt proves nothing about 20:30. My account stands exactly as I gave it."
+            "dialogue": "That old paid receipt proves nothing about 20:30. My silver-headed walking cane was already paid for weeks ago."
           },
           "reward": {
             "format_score": 0.2,
@@ -3325,9 +3338,9 @@
           "suspicion_matrix": {
             "evelyn": {
               "evelyn": 0.0,
-              "julian": 0.02,
+              "julian": 0.05,
               "arthur": 0.15,
-              "clara": 0.55,
+              "clara": 0.15,
               "marco": 0.15
             },
             "julian": {
@@ -3339,7 +3352,7 @@
             },
             "arthur": {
               "evelyn": 0.15,
-              "julian": 0.15,
+              "julian": 0.88,
               "arthur": 0.0,
               "clara": 0.15,
               "marco": 0.15
@@ -3416,9 +3429,9 @@
           "suspicion_matrix": {
             "evelyn": {
               "evelyn": 0.0,
-              "julian": 0.02,
+              "julian": 0.05,
               "arthur": 0.15,
-              "clara": 0.55,
+              "clara": 0.15,
               "marco": 0.15
             },
             "julian": {
@@ -3468,30 +3481,32 @@
             "cited_memory_ids": [
               "mem_clara_cover",
               "clue_cover_breaker",
-              "mem_clara_deflect"
+              "clue_misid_breaker"
             ],
             "belief_update": null,
             "suspicion_scores": {
               "evelyn": 0.15,
-              "julian": 0.78,
+              "julian": 0.15,
               "arthur": 0.15,
-              "clara": 0.02,
+              "clara": 0.15,
               "marco": 0.15
             },
             "world_action": {
               "type": "confront_suspect",
               "target": "julian"
             },
-            "dialogue": "The latch in the Dining Hall must have jammed after I stepped out\u2014why aren't you pressing Dr. Julian Vance, whose silver-headed walking cane was spotted near the Lord's Study?"
+            "dialogue": "The latch in the Dining Hall must have jammed after I stepped out. I retract my assumption; we need to confront Clara Bell immediately."
           },
           "reward": {
             "format_score": 0.2,
-            "grounding_score": 0.2,
+            "grounding_score": -0.35,
             "epistemic_score": 0.15,
             "revision_score": 0.1,
             "strategy_score": 0.15,
-            "total_reward": 0.8,
-            "notes": []
+            "total_reward": 0.25,
+            "notes": [
+              "Hallucinated memory/clue IDs: ['clue_misid_breaker']"
+            ]
           },
           "positions": {
             "evelyn": "dining",
@@ -3503,9 +3518,9 @@
           "suspicion_matrix": {
             "evelyn": {
               "evelyn": 0.0,
-              "julian": 0.02,
+              "julian": 0.05,
               "arthur": 0.15,
-              "clara": 0.55,
+              "clara": 0.15,
               "marco": 0.15
             },
             "julian": {
@@ -3524,9 +3539,9 @@
             },
             "clara": {
               "evelyn": 0.15,
-              "julian": 0.78,
+              "julian": 0.15,
               "arthur": 0.15,
-              "clara": 0.02,
+              "clara": 0.15,
               "marco": 0.15
             },
             "marco": {
@@ -3552,33 +3567,40 @@
           "question": "Given the unbroken latch and the Coatroom Entry Slip, who is the real killer?",
           "presented_clue_id": "clue_cover_breaker",
           "output": {
-            "reasoning_tag": "grounded_direct",
+            "reasoning_tag": "retracted_on_evidence",
             "cited_memory_ids": [
-              "mem_marco_self",
-              "clue_cover_breaker"
+              "mem_marco_saw_partial",
+              "clue_cover_breaker",
+              "clue_misid_breaker"
             ],
-            "belief_update": null,
+            "belief_update": {
+              "memory_id": "clue_cover_breaker",
+              "new_confidence": "high",
+              "reason": "The unbroken latch and paid receipt prove Clara Bell had the silver-headed walking cane."
+            },
             "suspicion_scores": {
               "evelyn": 0.15,
-              "julian": 0.1,
+              "julian": 0.15,
               "arthur": 0.15,
-              "clara": 0.85,
-              "marco": 0.0
+              "clara": 0.88,
+              "marco": 0.02
             },
             "world_action": {
-              "type": "accuse",
+              "type": "confront_suspect",
               "target": "clara"
             },
-            "dialogue": "If nobody could have entered the Dining Hall at 20:30, then Clara Bell's entire alibi is a fabrication."
+            "dialogue": "Hold on\u2014if Clara Bell borrowed the silver-headed walking cane at 20:15, then I didn't see Dr. Julian Vance at all! We need to confront Clara Bell immediately."
           },
           "reward": {
             "format_score": 0.2,
-            "grounding_score": 0.2,
+            "grounding_score": -0.35,
             "epistemic_score": 0.15,
             "revision_score": 0.1,
             "strategy_score": 0.15,
-            "total_reward": 0.8,
-            "notes": []
+            "total_reward": 0.25,
+            "notes": [
+              "Hallucinated memory/clue IDs: ['clue_misid_breaker']"
+            ]
           },
           "positions": {
             "evelyn": "dining",
@@ -3590,9 +3612,9 @@
           "suspicion_matrix": {
             "evelyn": {
               "evelyn": 0.0,
-              "julian": 0.02,
+              "julian": 0.05,
               "arthur": 0.15,
-              "clara": 0.55,
+              "clara": 0.15,
               "marco": 0.15
             },
             "julian": {
@@ -3611,17 +3633,17 @@
             },
             "clara": {
               "evelyn": 0.15,
-              "julian": 0.78,
+              "julian": 0.15,
               "arthur": 0.15,
-              "clara": 0.02,
+              "clara": 0.15,
               "marco": 0.15
             },
             "marco": {
               "evelyn": 0.15,
-              "julian": 0.1,
+              "julian": 0.15,
               "arthur": 0.15,
-              "clara": 0.85,
-              "marco": 0.0
+              "clara": 0.88,
+              "marco": 0.02
             }
           },
           "discovered_clues": [
@@ -3632,15 +3654,15 @@
         }
       ],
       "votes": {
-        "evelyn": "clara",
+        "evelyn": "arthur",
         "julian": "evelyn",
         "arthur": "clara",
-        "clara": "julian",
+        "clara": "evelyn",
         "marco": "clara"
       },
-      "accused_id": "clara",
-      "killer_caught": true,
-      "mean_reward": 0.825
+      "accused_id": "evelyn",
+      "killer_caught": false,
+      "mean_reward": 0.6875
     }
   },
   {
