@@ -1,18 +1,29 @@
 {
-  "name": "Minds in the Mansion",
-  "short_name": "Mansion",
-  "description": "A pocket murder mystery where every suspect is a small language model with its own imperfect memory.",
+  "name": "LINEUP // 60s — Catch the Liar",
+  "short_name": "LINEUP 60s",
+  "description": "60-second AI suspect lineup. 3 questions. Suspects interrupt each other. 1 shot to eject the liar.",
   "start_url": "./",
   "scope": "./",
-  "display": "fullscreen",
-  "display_override": ["fullscreen", "standalone"],
+  "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#16291f",
-  "theme_color": "#16291f",
-  "categories": ["games", "entertainment"],
+  "background_color": "#05060a",
+  "theme_color": "#05060a",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

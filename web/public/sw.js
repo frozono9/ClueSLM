@@ -1,5 +1,5 @@
 // Minds in the Mansion — offline service worker
-const VERSION = "mim-v3";
+const VERSION = "lineup-v4";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {
