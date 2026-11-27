@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=mansion-grpo
-#SBATCH --account=nct_323
-#SBATCH --qos=acc_bsccs
+#SBATCH --account=nct_382
+#SBATCH --qos=acc_training
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=80

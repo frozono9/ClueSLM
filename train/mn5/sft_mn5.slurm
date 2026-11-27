@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=mansion-sft
-#SBATCH --account=nct_323
+#SBATCH --account=nct_382
 #SBATCH --qos=acc_debug
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
